@@ -654,7 +654,7 @@ The content, animations, graphics and works created by the site operators on the
       status.textContent = 'Fast geschafft! Bitte schau in dein Postfach (auch Spam) und bestätige die Anmeldung.';
       form.reset();
     } catch (e) {
-      status.textContent = 'Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';
+      status.textContent = 'Fehler: ' + e.message + ' | URL: ' + URL_NEWSLETTER;
     }
     knopf.disabled = false;
   });
