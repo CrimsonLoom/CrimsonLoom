@@ -619,6 +619,49 @@ The content, animations, graphics and works created by the site operators on the
 
         </main>
 
+      <!-- NEWSLETTER: Anfang -->
+<section id="newsletter" class="max-w-xl mx-auto px-4 py-12">
+  <div class="glass-panel rounded-2xl p-6 sm:p-8 text-center">
+    <h2 class="font-cinzel text-2xl font-bold text-white mb-2">Newsletter</h2>
+    <p class="text-sm text-slate-400 mb-6">Jeden Montag eine kleine Nachricht von uns.</p>
+    <form id="nl-form" class="space-y-3">
+      <input type="email" name="email" required placeholder="Deine E-Mail-Adresse" aria-label="E-Mail-Adresse"
+        class="w-full rounded-lg bg-black/40 border border-crimson-800 px-4 py-3 text-white focus:outline-none focus:border-crimson-500">
+      <input type="text" name="firma" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+      <label class="flex gap-2 text-left text-xs text-slate-400">
+        <input type="checkbox" required class="mt-0.5">
+        <span>Ich möchte den wöchentlichen Newsletter per E-Mail erhalten. Abmelden ist jederzeit möglich.</span>
+      </label>
+      <button type="submit" class="w-full rounded-lg bg-crimson-600 hover:bg-crimson-500 px-4 py-3 font-semibold text-white transition disabled:opacity-50">Aktivieren</button>
+    </form>
+    <p id="nl-status" role="status" class="mt-4 text-sm text-slate-300"></p>
+  </div>
+</section>
+<script>
+(function () {
+  const URL_NEWSLETTER = 'https://script.google.com/macros/s/AKfycbxCavXtM73waNAG0pwgx17cDSQY8JvdVUbT6rsvJKzOdl8vWSe5z_nCKE7tfPoDD2bWeQ/exec';
+  const form = document.getElementById('nl-form');
+  const status = document.getElementById('nl-status');
+  form.addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    const knopf = form.querySelector('button');
+    knopf.disabled = true;
+    status.textContent = 'Wird gesendet …';
+    try {
+      const res = await fetch(URL_NEWSLETTER, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+      const daten = await res.json();
+      if (!daten.ok) throw new Error();
+      status.textContent = 'Fast geschafft! Bitte schau in dein Postfach (auch Spam) und bestätige die Anmeldung.';
+      form.reset();
+    } catch (e) {
+      status.textContent = 'Das hat leider nicht geklappt. Bitte versuche es später noch einmal.';
+    }
+    knopf.disabled = false;
+  });
+})();
+</script>
+<!-- NEWSLETTER: Ende -->
+
         <!-- FOOTER -->
         <footer class="border-t border-crimson-900/30 bg-black/70 backdrop-blur-md py-6 px-4 mt-12">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
