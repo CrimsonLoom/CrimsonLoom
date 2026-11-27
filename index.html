@@ -31,10 +31,10 @@
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@0.469.0"></script>
     
-    <!-- Custom Fonts: Inter & Cinzel for dark cinematic branding -->
+    <!-- Custom Fonts: Inter & Cinzel for dark cinematic branding, Noto JP for Japanese -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;600;700&family=Noto+Serif+JP:wght@400;600;700;900&display=swap" rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -55,8 +55,8 @@
                         darkcard: 'rgba(16, 12, 15, 0.75)',
                     },
                     fontFamily: {
-                        cinzel: ['Cinzel', 'serif'],
-                        sans: ['Inter', 'sans-serif'],
+                        cinzel: ['Cinzel', '"Noto Serif JP"', 'serif'],
+                        sans: ['Inter', '"Noto Sans JP"', 'sans-serif'],
                     },
                 }
             }
@@ -68,7 +68,7 @@
         body {
             background-color: #08080b;
             color: #e2e8f0;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
             overflow-x: hidden;
         }
 
@@ -147,12 +147,12 @@
 
         <!-- HEADER & NAVIGATION -->
         <header class="sticky top-0 z-50 backdrop-blur-md bg-darkobsidian/80 border-b border-crimson-900/40 px-4 lg:px-12 py-4">
-            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-x-3 gap-y-4">
                 
                 <!-- Logo & Brand Name -->
-                <a href="#about" onclick="switchTab('about'); return false;" class="flex items-center gap-3.5 group cursor-pointer">
+                <a href="#about" onclick="switchTab('about'); return false;" class="order-1 flex items-center gap-2.5 sm:gap-3.5 group cursor-pointer">
                     <!-- Logo Container with Fallback SVG -->
-                    <div class="relative w-11 h-11 rounded-lg overflow-hidden border border-crimson-600/40 group-hover:border-crimson-500 transition-all duration-300 flex items-center justify-center bg-black/60 shadow-[0_0_12px_rgba(155,17,30,0.3)]">
+                    <div class="relative w-11 h-11 shrink-0 rounded-lg overflow-hidden border border-crimson-600/40 group-hover:border-crimson-500 transition-all duration-300 flex items-center justify-center bg-black/60 shadow-[0_0_12px_rgba(155,17,30,0.3)]">
                         <img src="logo.png" alt="CRIMSON LOOM Logo" class="w-full h-full object-cover" onerror="this.style.display='none'; document.getElementById('svg-fallback-logo').style.display='block';">
                         
                         <!-- Fallback SVG replicating the flame/loom motif from the prompt image -->
@@ -172,35 +172,59 @@
                     </div>
 
                     <div>
-                        <h1 class="font-cinzel text-xl tracking-[0.2em] font-bold text-slate-100 group-hover:text-crimson-500 transition-colors">
+                        <h1 class="font-cinzel text-base sm:text-xl tracking-[0.15em] sm:tracking-[0.2em] font-bold text-slate-100 group-hover:text-crimson-500 transition-colors">
                             CRIMSON <span class="text-crimson-500 font-normal">LOOM</span>
                         </h1>
                         <p class="text-[9px] tracking-[0.25em] text-slate-400 uppercase font-medium">Adult Animation Studio</p>
                     </div>
                 </a>
 
+                <!-- Language Switcher (top right) -->
+                <div id="langSwitcher" class="order-2 lg:order-3 relative">
+                    <button type="button" id="langButton" aria-haspopup="true" aria-expanded="false" aria-controls="langMenu" aria-label="Language" title="Language"
+                        class="px-3 py-2.5 rounded-xl bg-black/40 border border-crimson-900/30 hover:border-crimson-600/60 text-slate-300 hover:text-slate-100 text-xs font-semibold tracking-wider uppercase transition-all flex items-center gap-2">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span id="langCurrent" data-no-translate>EN</span>
+                        <i data-lucide="chevron-down" class="w-3 h-3"></i>
+                    </button>
+
+                    <div id="langMenu" data-no-translate class="hidden absolute right-0 mt-2 w-44 rounded-xl bg-darkobsidian border border-crimson-600/40 shadow-2xl shadow-black p-1.5 z-50">
+                        <button type="button" data-lang="en" lang="en" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-slate-100">
+                            <span>English</span><span class="lang-check text-crimson-500">✓</span>
+                        </button>
+                        <button type="button" data-lang="de" lang="de" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-slate-100">
+                            <span>Deutsch</span><span class="lang-check text-crimson-500 invisible">✓</span>
+                        </button>
+                        <button type="button" data-lang="ja" lang="ja" class="lang-option w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-sm text-slate-300 hover:bg-white/5 hover:text-slate-100">
+                            <span>日本語</span><span class="lang-check text-crimson-500 invisible">✓</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- Window Switcher Navigation Buttons -->
-                <nav class="flex items-center gap-1 sm:gap-2 bg-black/40 p-1.5 rounded-xl border border-crimson-900/30 overflow-x-auto max-w-full">
-                    <button onclick="switchTab('about')" id="btn-about" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-crimson-500 bg-crimson-950/60 border border-crimson-600/30">
-                        <i data-lucide="info" class="w-4 h-4"></i>
-                        <span>About Us</span>
-                    </button>
-                    
-                    <button onclick="switchTab('works')" id="btn-works" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
-                        <i data-lucide="clapperboard" class="w-4 h-4"></i>
-                        <span>Our Works</span>
-                    </button>
+                <div class="order-3 lg:order-2 w-full lg:w-auto lg:ml-auto flex justify-center min-w-0">
+                    <nav class="flex items-center gap-1 sm:gap-2 bg-black/40 p-1.5 rounded-xl border border-crimson-900/30 overflow-x-auto max-w-full">
+                        <button onclick="switchTab('about')" id="btn-about" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-crimson-500 bg-crimson-950/60 border border-crimson-600/30">
+                            <i data-lucide="info" class="w-4 h-4 hidden sm:block"></i>
+                            <span>About Us</span>
+                        </button>
+                        
+                        <button onclick="switchTab('works')" id="btn-works" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
+                            <i data-lucide="clapperboard" class="w-4 h-4 hidden sm:block"></i>
+                            <span>Our Works</span>
+                        </button>
 
-                    <button onclick="switchTab('inquiries')" id="btn-inquiries" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
-                        <i data-lucide="send" class="w-4 h-4"></i>
-                        <span>Contact</span>
-                    </button>
+                        <button onclick="switchTab('inquiries')" id="btn-inquiries" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
+                            <i data-lucide="send" class="w-4 h-4 hidden sm:block"></i>
+                            <span>Contact</span>
+                        </button>
 
-                    <button onclick="switchTab('impressum')" id="btn-impressum" class="nav-btn px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
-                        <i data-lucide="file-text" class="w-4 h-4"></i>
-                        <span>Imprint</span>
-                    </button>
-                </nav>
+                        <button onclick="switchTab('impressum')" id="btn-impressum" class="nav-btn whitespace-nowrap px-3 sm:px-4 py-2 rounded-lg text-xs md:text-sm font-medium tracking-wider uppercase transition-all duration-300 flex items-center gap-2 text-slate-400 hover:text-slate-100 hover:bg-white/5">
+                            <i data-lucide="file-text" class="w-4 h-4 hidden sm:block"></i>
+                            <span>Imprint</span>
+                        </button>
+                    </nav>
+                </div>
 
             </div>
         </header>
@@ -227,8 +251,8 @@
                             </h2>
                             
                             <p class="text-slate-300 text-base sm:text-lg leading-relaxed pt-2">
-                             Where passion is woven.
-Crimson Loom is a hentai/manga studio that crafts erotic stories with meticulous detail and intense atmosphere. We intertwine strong characters, rich visuals, and unrestrained desire into works that get under your skin — raw, sensual, and uncompromising.
+                                <span>Where passion is woven.</span>
+                                <span>Crimson Loom is a hentai/manga studio that crafts erotic stories with meticulous detail and intense atmosphere. We intertwine strong characters, rich visuals, and unrestrained desire into works that get under your skin — raw, sensual, and uncompromising.</span>
                             </p>
 
                             <p class="text-slate-400 text-sm leading-relaxed">
@@ -614,6 +638,9 @@ The content, animations, graphics and works created by the site operators on the
 
     </div>
 
+    <!-- Translation texts (must be in the same folder as index.html) -->
+    <script src="translations.js?v=1"></script>
+
     <!-- JAVASCRIPT LOGIC -->
     <script>
         // Set current year
@@ -622,6 +649,124 @@ The content, animations, graphics and works created by the site operators on the
         // Initialize Lucide Icons
         lucide.createIcons();
 
+        // ================= LANGUAGE SWITCHER =================
+        const LANGUAGES = { en: 'EN', de: 'DE', ja: '日本語' };
+        const LANG_KEY = 'crimsonloom-lang';
+        // If translations.js is missing or broken, the site simply stays in English
+        const DICTIONARY = typeof TRANSLATIONS !== 'undefined' ? TRANSLATIONS : {};
+        // Names that are never translated (so they don't show up in the "missing" list)
+        const KEEP_AS_IS = ['CRIMSON', 'LOOM', 'CRIMSON LOOM', 'CRIMSON LOOM Logo'];
+        const TRANSLATED_ATTRIBUTES = ['placeholder', 'title', 'aria-label'];
+
+        const originalTexts = new WeakMap();       // text node -> English text
+        const originalAttributes = new WeakMap();  // element -> { attribute: English text }
+        let missingTexts = new Set();
+        let currentLang = readSavedLanguage();
+
+        function readSavedLanguage() {
+            try {
+                const saved = localStorage.getItem(LANG_KEY);
+                if (LANGUAGES.hasOwnProperty(saved)) return saved;
+            } catch (e) { /* storage blocked: use English */ }
+            return 'en';
+        }
+
+        // Returns the translation of an English text (or the English text if there is none)
+        function t(english) {
+            if (currentLang === 'en') return english;
+            const key = english.replace(/\s+/g, ' ').trim();
+            const entry = DICTIONARY.hasOwnProperty(key) ? DICTIONARY[key] : null;
+            if (entry && entry[currentLang]) {
+                // Keep the spaces around the text, e.g. between an icon and its label
+                return english.match(/^\s*/)[0] + entry[currentLang] + english.match(/\s*$/)[0];
+            }
+            if (/[A-Za-z]{2}/.test(key) && !KEEP_AS_IS.includes(key)) missingTexts.add(key);
+            return english;
+        }
+
+        // Translate all visible text inside an element
+        function translateTexts(root) {
+            const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+            let node;
+            while ((node = walker.nextNode())) {
+                if (node.parentElement.closest('script, style, [data-no-translate]')) continue;
+                if (!node.nodeValue.trim()) continue;
+                if (!originalTexts.has(node)) originalTexts.set(node, node.nodeValue);
+                node.nodeValue = t(originalTexts.get(node));
+            }
+        }
+
+        function translateAttribute(element, name) {
+            if (!originalAttributes.has(element)) originalAttributes.set(element, {});
+            const originals = originalAttributes.get(element);
+            if (!(name in originals)) originals[name] = element.getAttribute(name);
+            element.setAttribute(name, t(originals[name]));
+        }
+
+        // Change a text from JavaScript so that it still follows the chosen language
+        function setText(element, english) {
+            element.textContent = english;
+            translateTexts(element);
+        }
+
+        function setLanguage(lang) {
+            currentLang = LANGUAGES.hasOwnProperty(lang) ? lang : 'en';
+            missingTexts = new Set();
+            document.documentElement.lang = currentLang;
+
+            translateTexts(document.body);
+            TRANSLATED_ATTRIBUTES.forEach(name => {
+                document.querySelectorAll('body [' + name + ']').forEach(el => translateAttribute(el, name));
+            });
+            document.querySelectorAll('meta[name="description"], meta[property="og:description"], meta[property="og:title"]')
+                .forEach(meta => translateAttribute(meta, 'content'));
+            document.title = t(TABS[tabFromHash()]);
+
+            // Update the button and the check mark in the menu
+            document.getElementById('langCurrent').textContent = LANGUAGES[currentLang];
+            document.querySelectorAll('.lang-option').forEach(option => {
+                const selected = option.dataset.lang === currentLang;
+                option.querySelector('.lang-check').classList.toggle('invisible', !selected);
+                option.setAttribute('aria-pressed', selected);
+            });
+
+            try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) { /* ignore */ }
+
+            if (currentLang !== 'en' && missingTexts.size) {
+                console.info('Missing translations (' + currentLang + '):\n- ' + Array.from(missingTexts).join('\n- '));
+            }
+        }
+
+        // Open / close the language menu
+        const langSwitcher = document.getElementById('langSwitcher');
+        const langButton = document.getElementById('langButton');
+        const langMenu = document.getElementById('langMenu');
+
+        function toggleLangMenu(open) {
+            langMenu.classList.toggle('hidden', !open);
+            langButton.setAttribute('aria-expanded', open);
+        }
+
+        langButton.addEventListener('click', () => toggleLangMenu(langMenu.classList.contains('hidden')));
+        document.querySelectorAll('.lang-option').forEach(option => {
+            option.addEventListener('click', () => {
+                setLanguage(option.dataset.lang);
+                toggleLangMenu(false);
+                langButton.focus();
+            });
+        });
+        // Close when clicking somewhere else or pressing Escape
+        document.addEventListener('click', e => {
+            if (!langSwitcher.contains(e.target)) toggleLangMenu(false);
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape' && !langMenu.classList.contains('hidden')) {
+                toggleLangMenu(false);
+                langButton.focus();
+            }
+        });
+
+        // ================= TABS =================
         // Tab Switching Logic (with URL hash support: #about, #works, #inquiries, #impressum)
         const TABS = {
             about:     'CRIMSON LOOM — Adult Animation Studio',
@@ -659,7 +804,7 @@ The content, animations, graphics and works created by the site operators on the
             }
 
             // Page title per tab
-            document.title = TABS[tabId];
+            document.title = t(TABS[tabId]);
 
             // Update URL (own history entry, so the browser Back button works)
             if (!fromHistory && location.hash !== '#' + tabId) {
@@ -681,6 +826,10 @@ The content, animations, graphics and works created by the site operators on the
         // Open the tab from the URL on first load (e.g. yoursite.com/#impressum)
         switchTab(tabFromHash(), true);
 
+        // Apply the saved language on first load
+        setLanguage(currentLang);
+
+        // ================= CONTACT FORM =================
         // Contact form: send via FormSubmit AJAX (no redirect), with normal submit as fallback
         const contactForm = document.getElementById('contactForm');
         const feedback = document.getElementById('formFeedback');
@@ -700,7 +849,7 @@ The content, animations, graphics and works created by the site operators on the
             errorBox.classList.add('hidden');
             submitBtn.disabled = true;
             submitBtn.classList.add('opacity-60', 'cursor-not-allowed');
-            submitLabel.textContent = 'Sending...';
+            setText(submitLabel, 'Sending...');
 
             try {
                 const ajaxUrl = contactForm.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
@@ -722,7 +871,7 @@ The content, animations, graphics and works created by the site operators on the
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.classList.remove('opacity-60', 'cursor-not-allowed');
-                submitLabel.textContent = 'Send Inquiry';
+                setText(submitLabel, 'Send Inquiry');
             }
         });
 
