@@ -53,16 +53,15 @@ const TRANSLATIONS = {
 
   // ---------- Works ----------
   "Portfolio & Productions": { de: "Portfolio & Produktionen", ja: "ポートフォリオ＆制作実績" },
-  "A brief overview of your projects, publications, teasers, or concept work.": { de: "Ein kurzer Überblick über eure Projekte, Veröffentlichungen, Teaser oder Konzeptarbeiten.", ja: "プロジェクト、公開作品、ティーザー、コンセプトワークの概要。" },
   "In production": { de: "In Produktion", ja: "制作中" },
-  "Concept / Pilot": { de: "Konzept / Pilot", ja: "コンセプト／パイロット" },
-  "Published": { de: "Veröffentlicht", ja: "公開済み" },
-  "Format: Short film / Series": { de: "Format: Kurzfilm / Serie", ja: "形式：短編／シリーズ" },
-  "Release: 2025/2026": { de: "Veröffentlichung: 2025/2026", ja: "公開：2025/2026" },
-  "Format: Animated teaser": { de: "Format: Animierter Teaser", ja: "形式：アニメーションティーザー" },
-  "Status: In development": { de: "Status: In Entwicklung", ja: "状況：開発中" },
-  "Format: Animated Short": { de: "Format: Animierter Kurzfilm", ja: "形式：アニメーション短編" },
-  "Completed": { de: "Abgeschlossen", ja: "完成" },
+  "We have not released any projects yet. Here is a first look at what we are working on.": { de: "Wir haben noch keine Projekte veröffentlicht. Hier ein erster Einblick, woran wir arbeiten.", ja: "まだ公開された作品はありません。現在取り組んでいるプロジェクトを少しだけご紹介します。" },
+  "Our first project is currently in production. More details will follow soon.": { de: "Unser erstes Projekt befindet sich derzeit in Produktion. Weitere Details folgen in Kürze.", ja: "最初のプロジェクトは現在制作中です。詳細は近日公開予定です。" },
+  "Format: To be announced": { de: "Format: Wird noch bekannt gegeben", ja: "形式：未定" },
+  "Release: To be announced": { de: "Veröffentlichung: Wird noch bekannt gegeben", ja: "公開：未定" },
+  "Secret Project": { de: "Geheimes Projekt", ja: "シークレットプロジェクト" },
+  "This project is still a secret and will be released at a later date.": { de: "Dieses Projekt ist noch geheim und wird zu einem späteren Zeitpunkt veröffentlicht.", ja: "このプロジェクトはまだ秘密で、後日公開予定です。" },
+  "Release: At a later date": { de: "Veröffentlichung: Zu einem späteren Zeitpunkt", ja: "公開：後日" },
+  "Status: Secret": { de: "Status: Geheim", ja: "状況：シークレット" },
   "Further projects in preparation": { de: "Weitere Projekte in Vorbereitung", ja: "新プロジェクト準備中" },
   "Further information will follow soon.": { de: "Weitere Informationen folgen in Kürze.", ja: "詳細は近日公開予定です。" },
 
@@ -104,11 +103,12 @@ const TRANSLATIONS = {
 
   // ---------- Newsletter ----------
   "Newsletter": { de: "Newsletter", ja: "ニュースレター" },
-  "Stay in the loop": { de: "Bleib auf dem Laufenden", ja: "最新情報をお届け" },
-  "New releases and project news, once a week. No spam, unsubscribe anytime.": { de: "Neuigkeiten zu Veröffentlichungen und Projekten, einmal pro Woche. Kein Spam, jederzeit abbestellbar.", ja: "新作とプロジェクトの最新情報を週1回お届けします。スパムはありません。いつでも配信停止できます。" },
+  "A short message from us every Monday.": { de: "Jeden Montag eine kleine Nachricht von uns.", ja: "毎週月曜日に、私たちからのちょっとしたお知らせをお届けします。" },
+  "Your email address": { de: "Deine E-Mail-Adresse", ja: "メールアドレス" },
+  "I would like to receive the weekly newsletter by email. You can unsubscribe at any time.": { de: "Ich möchte den wöchentlichen Newsletter per E-Mail erhalten. Abmelden ist jederzeit möglich.", ja: "週刊ニュースレターをメールで受け取ることを希望します。配信停止はいつでも可能です。" },
+  "Almost done! Please check your inbox (also your spam folder) and confirm your subscription.": { de: "Fast geschafft! Bitte schau in dein Postfach (auch im Spam-Ordner) und bestätige die Anmeldung.", ja: "あと少しです！受信トレイ（迷惑メールフォルダも含む）をご確認のうえ、登録の確認をお願いします。" },
+  "Sorry, that did not work. Please try again later.": { de: "Das hat leider nicht geklappt. Bitte versuche es später noch einmal.", ja: "申し訳ありません、送信できませんでした。しばらくしてからもう一度お試しください。" },
   "Subscribe": { de: "Abonnieren", ja: "登録する" },
-  "I agree to receive the weekly newsletter by email. I can unsubscribe at any time.": { de: "Ich möchte den wöchentlichen Newsletter per E-Mail erhalten und kann ihn jederzeit abbestellen.", ja: "週刊ニュースレターをメールで受け取ることに同意します。いつでも配信停止できます。" },
-  "You will receive a confirmation email first.": { de: "Du erhältst zuerst eine Bestätigungs-E-Mail.", ja: "まず確認メールが届きます。" },
 
   // ---------- Footer ----------
   "All rights reserved.": { de: "Alle Rechte vorbehalten.", ja: "無断転載を禁じます。" },
