@@ -618,6 +618,57 @@ The content, animations, graphics and works created by the site operators on the
 
             </section>
 
+            <!-- ================= WINDOW 5: PRIVACY POLICY & COOKIES ================= -->
+            <section id="privacy" class="tab-content space-y-8">
+
+                <div class="max-w-3xl mx-auto glass-panel rounded-2xl p-6 sm:p-10 border border-crimson-900/40 space-y-8">
+
+                    <div class="border-b border-crimson-900/30 pb-4">
+                        <span class="text-crimson-500 text-xs font-semibold tracking-widest uppercase">Legal</span>
+                        <h2 class="font-cinzel text-3xl font-bold text-slate-100 glow-title">Privacy Policy & Cookies</h2>
+                    </div>
+
+                    <div class="space-y-6 text-sm text-slate-300 leading-relaxed">
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">1. Who is responsible</h3>
+                            <p class="text-slate-400" data-no-translate>Crimson Loom, Dusan Dobric, Salzburger Vorstadt 15, 5280 Braunau am Inn, Austria<br>crimsonloom.business@gmail.com</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">2. What is stored in your browser</h3>
+                            <p class="text-slate-400">Your language choice (crimsonloom-lang) and your cookie choice (crimsonloom-consent). Both stay on your device, are needed so the site works the way you asked, and are not used for tracking, advertising or profiling. We do not use analytics or advertising cookies.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">3. External services</h3>
+                            <p class="text-slate-400">To display this site, your browser loads files from other providers, which means your IP address is transmitted to them: Google Fonts (fonts.googleapis.com), Tailwind CSS (cdn.tailwindcss.com), Lucide icons (unpkg.com) and placeholder images (placehold.co). The website is delivered by our hosting provider, which also processes your IP address in server logs.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">4. Contact form</h3>
+                            <p class="text-slate-400">If you write to us, your name, email address and message are sent through FormSubmit (formsubmit.co) to our email inbox. We use them only to answer you and delete them when they are no longer needed.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">5. Newsletter</h3>
+                            <p class="text-slate-400">If you subscribe, your email address is sent through a Google Apps Script to our subscriber list. You first receive a confirmation email, and your subscription becomes active when you confirm it. You can unsubscribe at any time. Your consent is the legal basis, and you can withdraw it whenever you like.</p>
+                        </div>
+
+                        <div class="space-y-2">
+                            <h3 class="font-cinzel text-base font-bold text-slate-100">6. Your rights</h3>
+                            <p class="text-slate-400">You have the right to access, correction, deletion, restriction, data portability and objection, and you can withdraw consent at any time. Write to us by email. You can also complain to the Austrian Data Protection Authority (dsb.gv.at).</p>
+                        </div>
+
+                        <div class="pt-2">
+                            <button type="button" onclick="showCookieBanner()" class="px-5 py-3 rounded-xl bg-black/50 hover:bg-white/10 border border-crimson-800/40 text-slate-200 font-medium text-xs tracking-wider uppercase transition-all">Change cookie choice</button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
         </main>
 
 <!-- NEWSLETTER: Start -->
@@ -663,6 +714,20 @@ The content, animations, graphics and works created by the site operators on the
 </script>
 <!-- NEWSLETTER: End -->
 
+<!-- COOKIE BANNER: Start -->
+<div id="cookieBanner" role="dialog" aria-labelledby="cookieTitle" aria-live="polite" class="hidden fixed bottom-4 left-4 right-4 sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-md z-[60]">
+  <div class="glass-panel rounded-2xl p-5 sm:p-6 border border-crimson-600/40 shadow-2xl shadow-black">
+    <h2 id="cookieTitle" class="font-cinzel text-lg font-bold text-white mb-2">Cookies & privacy</h2>
+    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">We keep it simple: this site only stores your language and your choice here, and uses no tracking or advertising cookies. Some external services, such as fonts, are loaded from other servers. Details are in our Privacy Policy.</p>
+    <div class="grid grid-cols-2 gap-3">
+      <button type="button" onclick="saveConsent(true)" class="rounded-lg bg-crimson-600 hover:bg-crimson-500 px-4 py-3 text-xs font-semibold tracking-wider uppercase text-white transition">Accept all</button>
+      <button type="button" onclick="saveConsent(false)" class="rounded-lg bg-crimson-600 hover:bg-crimson-500 px-4 py-3 text-xs font-semibold tracking-wider uppercase text-white transition">Necessary only</button>
+    </div>
+    <button type="button" onclick="switchTab('privacy')" class="mt-3 w-full text-center text-xs text-slate-400 hover:text-crimson-400 underline underline-offset-4 transition">Privacy Policy</button>
+  </div>
+</div>
+<!-- COOKIE BANNER: End -->
+
         <!-- FOOTER -->
         <footer class="border-t border-crimson-900/30 bg-black/70 backdrop-blur-md py-6 px-4 mt-12">
             <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
@@ -671,11 +736,13 @@ The content, animations, graphics and works created by the site operators on the
                     <span>© <span id="year"></span> All rights reserved.</span>
                 </div>
 
-                <div class="flex items-center gap-6">
+                <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
                     <button onclick="switchTab('about')" class="hover:text-crimson-400 transition-colors">About Us</button>
                     <button onclick="switchTab('works')" class="hover:text-crimson-400 transition-colors">Works</button>
                     <button onclick="switchTab('inquiries')" class="hover:text-crimson-400 transition-colors">Inquiries</button>
                     <button onclick="switchTab('impressum')" class="hover:text-crimson-400 transition-colors">Imprint</button>
+                    <button onclick="switchTab('privacy')" class="hover:text-crimson-400 transition-colors">Privacy</button>
+                    <button onclick="showCookieBanner()" class="hover:text-crimson-400 transition-colors">Cookie settings</button>
                 </div>
             </div>
         </footer>
@@ -683,7 +750,7 @@ The content, animations, graphics and works created by the site operators on the
     </div>
 
     <!-- Translation texts (must be in the same folder as index.html) -->
-    <script src="translations.js?v=2"></script>
+    <script src="translations.js?v=3"></script>
 
     <!-- JAVASCRIPT LOGIC -->
     <script>
@@ -816,7 +883,8 @@ The content, animations, graphics and works created by the site operators on the
             about:     'CRIMSON LOOM — Adult Animation Studio',
             works:     'Our Works — CRIMSON LOOM',
             inquiries: 'Contact — CRIMSON LOOM',
-            impressum: 'Imprint — CRIMSON LOOM'
+            impressum: 'Imprint — CRIMSON LOOM',
+            privacy:   'Privacy Policy — CRIMSON LOOM'
         };
 
         function tabFromHash() {
@@ -872,6 +940,42 @@ The content, animations, graphics and works created by the site operators on the
 
         // Apply the saved language on first load
         setLanguage(currentLang);
+
+        // ================= COOKIE CONSENT =================
+        // Consent is stored in this browser only. Today the site uses NO optional cookies,
+        // so both buttons keep the site identical. If you add analytics later, load it inside
+        // loadOptionalServices() so it only starts after "Accept all".
+        const CONSENT_KEY = 'crimsonloom-consent';
+        const cookieBanner = document.getElementById('cookieBanner');
+
+        function readConsent() {
+            try {
+                const saved = JSON.parse(localStorage.getItem(CONSENT_KEY));
+                if (saved && saved.v === 1) return saved;
+            } catch (e) { /* storage blocked or empty */ }
+            return null;
+        }
+
+        function loadOptionalServices() {
+            // Example for later (only runs with consent):
+            // const s = document.createElement('script'); s.src = 'https://...'; document.head.appendChild(s);
+        }
+
+        function saveConsent(acceptAll) {
+            try {
+                localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: 1, optional: acceptAll, date: new Date().toISOString() }));
+            } catch (e) { /* ignore */ }
+            cookieBanner.classList.add('hidden');
+            if (acceptAll) loadOptionalServices();
+        }
+
+        function showCookieBanner() {
+            cookieBanner.classList.remove('hidden');
+        }
+
+        const savedConsent = readConsent();
+        if (!savedConsent) showCookieBanner();
+        else if (savedConsent.optional) loadOptionalServices();
 
         // ================= CONTACT FORM =================
         // Contact form: send via FormSubmit AJAX (no redirect), with normal submit as fallback
