@@ -110,6 +110,47 @@ const TRANSLATIONS = {
   "Sorry, that did not work. Please try again later.": { de: "Das hat leider nicht geklappt. Bitte versuche es später noch einmal.", ja: "申し訳ありません、送信できませんでした。しばらくしてからもう一度お試しください。" },
   "Subscribe": { de: "Abonnieren", ja: "登録する" },
 
+  // ---------- Cookie banner & privacy ----------
+  "Cookies & privacy": { de: "Cookies & Datenschutz", ja: "Cookieとプライバシー" },
+  "We keep it simple: this site only stores your language and your choice here, and uses no tracking or advertising cookies. Some external services, such as fonts, are loaded from other servers. Details are in our Privacy Policy.": {
+    de: "Wir halten es einfach: Diese Seite speichert hier nur deine Sprache und deine Auswahl und verwendet keine Tracking- oder Werbe-Cookies. Einige externe Dienste, zum Beispiel Schriftarten, werden von anderen Servern geladen. Details findest du in unserer Datenschutzerklärung.",
+    ja: "シンプルに運用しています。このサイトが保存するのは言語設定とこの選択のみで、トラッキングや広告用のCookieは使用しません。フォントなど一部の外部サービスは他のサーバーから読み込まれます。詳細はプライバシーポリシーをご覧ください。"
+  },
+  "Accept all": { de: "Alle akzeptieren", ja: "すべて受け入れる" },
+  "Necessary only": { de: "Nur notwendige", ja: "必要なもののみ" },
+  "Privacy Policy": { de: "Datenschutzerklärung", ja: "プライバシーポリシー" },
+  "Privacy": { de: "Datenschutz", ja: "プライバシー" },
+  "Cookie settings": { de: "Cookie-Einstellungen", ja: "Cookie設定" },
+  "Change cookie choice": { de: "Cookie-Auswahl ändern", ja: "Cookieの選択を変更" },
+  "Privacy Policy — CRIMSON LOOM": { de: "Datenschutzerklärung — CRIMSON LOOM", ja: "プライバシーポリシー — CRIMSON LOOM" },
+  "Privacy Policy & Cookies": { de: "Datenschutzerklärung & Cookies", ja: "プライバシーポリシーとCookie" },
+  "1. Who is responsible": { de: "1. Verantwortlicher", ja: "1. 責任者" },
+  "2. What is stored in your browser": { de: "2. Was in deinem Browser gespeichert wird", ja: "2. ブラウザに保存される情報" },
+  "Your language choice (crimsonloom-lang) and your cookie choice (crimsonloom-consent). Both stay on your device, are needed so the site works the way you asked, and are not used for tracking, advertising or profiling. We do not use analytics or advertising cookies.": {
+    de: "Deine Sprachauswahl (crimsonloom-lang) und deine Cookie-Auswahl (crimsonloom-consent). Beides bleibt auf deinem Gerät, wird gebraucht, damit die Seite so funktioniert, wie du es wünschst, und dient nicht dem Tracking, der Werbung oder der Profilbildung. Wir verwenden keine Analyse- oder Werbe-Cookies.",
+    ja: "言語設定（crimsonloom-lang）とCookieの選択（crimsonloom-consent）です。どちらもお使いの端末にのみ保存され、サイトを希望どおりに動作させるために必要で、トラッキング・広告・プロファイリングには使用しません。分析用や広告用のCookieは使用していません。"
+  },
+  "3. External services": { de: "3. Externe Dienste", ja: "3. 外部サービス" },
+  "To display this site, your browser loads files from other providers, which means your IP address is transmitted to them: Google Fonts (fonts.googleapis.com), Tailwind CSS (cdn.tailwindcss.com), Lucide icons (unpkg.com) and placeholder images (placehold.co). The website is delivered by our hosting provider, which also processes your IP address in server logs.": {
+    de: "Damit diese Seite angezeigt werden kann, lädt dein Browser Dateien von anderen Anbietern, wodurch deine IP-Adresse an diese übertragen wird: Google Fonts (fonts.googleapis.com), Tailwind CSS (cdn.tailwindcss.com), Lucide-Icons (unpkg.com) und Platzhalterbilder (placehold.co). Die Website wird von unserem Hosting-Anbieter ausgeliefert, der deine IP-Adresse ebenfalls in Server-Logs verarbeitet.",
+    ja: "このサイトを表示するため、お使いのブラウザは他の事業者からファイルを読み込み、その際にIPアドレスが送信されます。対象はGoogle Fonts（fonts.googleapis.com）、Tailwind CSS（cdn.tailwindcss.com）、Lucideアイコン（unpkg.com）、プレースホルダー画像（placehold.co）です。また、ホスティング事業者もサーバーログでIPアドレスを処理します。"
+  },
+  "4. Contact form": { de: "4. Kontaktformular", ja: "4. お問い合わせフォーム" },
+  "If you write to us, your name, email address and message are sent through FormSubmit (formsubmit.co) to our email inbox. We use them only to answer you and delete them when they are no longer needed.": {
+    de: "Wenn du uns schreibst, werden dein Name, deine E-Mail-Adresse und deine Nachricht über FormSubmit (formsubmit.co) an unser E-Mail-Postfach gesendet. Wir verwenden sie nur, um dir zu antworten, und löschen sie, sobald sie nicht mehr gebraucht werden.",
+    ja: "お問い合わせいただくと、お名前、メールアドレス、メッセージがFormSubmit（formsubmit.co）を通じて当方のメールに送信されます。ご返信の目的にのみ使用し、不要になり次第削除します。"
+  },
+  "5. Newsletter": { de: "5. Newsletter", ja: "5. ニュースレター" },
+  "If you subscribe, your email address is sent through a Google Apps Script to our subscriber list. You first receive a confirmation email, and your subscription becomes active when you confirm it. You can unsubscribe at any time. Your consent is the legal basis, and you can withdraw it whenever you like.": {
+    de: "Wenn du dich anmeldest, wird deine E-Mail-Adresse über ein Google Apps Script an unsere Abonnentenliste gesendet. Du erhältst zuerst eine Bestätigungs-E-Mail, und dein Abonnement wird aktiv, sobald du es bestätigst. Du kannst dich jederzeit abmelden. Rechtsgrundlage ist deine Einwilligung, die du jederzeit widerrufen kannst.",
+    ja: "登録すると、メールアドレスはGoogle Apps Scriptを通じて当方の購読者リストに送信されます。まず確認メールが届き、確認すると購読が有効になります。いつでも配信停止できます。法的根拠はお客様の同意であり、いつでも撤回できます。"
+  },
+  "6. Your rights": { de: "6. Deine Rechte", ja: "6. お客様の権利" },
+  "You have the right to access, correction, deletion, restriction, data portability and objection, and you can withdraw consent at any time. Write to us by email. You can also complain to the Austrian Data Protection Authority (dsb.gv.at).": {
+    de: "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch und kannst deine Einwilligung jederzeit widerrufen. Schreib uns dazu eine E-Mail. Du kannst dich außerdem bei der österreichischen Datenschutzbehörde (dsb.gv.at) beschweren.",
+    ja: "お客様には、開示、訂正、削除、処理の制限、データポータビリティ、異議申立ての権利があり、同意はいつでも撤回できます。メールでご連絡ください。オーストリアのデータ保護機関（dsb.gv.at）に苦情を申し立てることもできます。"
+  },
+
   // ---------- Footer ----------
   "All rights reserved.": { de: "Alle Rechte vorbehalten.", ja: "無断転載を禁じます。" },
   "Works": { de: "Werke", ja: "作品" },
